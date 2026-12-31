@@ -123,7 +123,8 @@ dd img{width:22px;height:22px;object-fit:contain}
 <!-- ===== PROJECTS: edit links in the script at the bottom ===== -->
 <section id="projects" class="tint"><div class="wrap"><h2>Projects</h2><div id="plist"></div></div></section>
 <!-- ===== CERTIFICATES: edit links in the script at the bottom ===== -->
-<section id="certs"><div class="wrap"><h2>Certificates</h2><div class="certs" id="clist"></div></div></section>
+<section id="certs"><div class="wrap"><h2>Badges</h2><div class="certs" id="blist"></div>
+<h2 style="margin-top:3rem">Certificates</h2><div class="certs" id="clist"></div></div></section>
 
 <!-- ===== CONTACT AND SOCIAL LINKS ===== -->
 <footer id="contact"><div class="wrap">
@@ -133,6 +134,9 @@ dd img{width:22px;height:22px;object-fit:contain}
   <a href="https://www.linkedin.com/in/apoorvghanekar" target="_blank">linkedin.com/in/apoorvghanekar</a>
   <a href="https://github.com/Apoorv20031">GitHub</a>
   <a href="https://instagram.com/apoorvghanekar" target="_blank">Instagram</a>
+  <!-- LinkedIn profile badge -->
+  <a href="https://www.linkedin.com/in/apoorvghanekar" target="_blank" style="display:block;max-width:320px;margin-top:1.5rem;padding:1rem 1.2rem;background:#fff;color:#1f2933;border-radius:10px;border-top:5px solid #0a66c2;text-decoration:none">
+    <b>Apoorv Ghanekar</b><br>Software developer, Pune<br><span style="color:#0a66c2;font-weight:600">View LinkedIn profile</span></a>
   <p class="small" style="color:#bcccdc;margin-top:2rem">© 2026 Apoorv Ghanekar, Pune</p>
 </div></footer>
 
@@ -161,15 +165,21 @@ const projects = [
   {name:"Automated Invigilator Allotment System", tech:"Electron.js, Node.js, SQLite, PapaParse", img:"https://raw.githubusercontent.com/Apoorv20031/Automated-Invigilator-Allotment-System/main/home%20page.png", repo:"Automated-Invigilator-Allotment-System", live:"https://apoorv20031.github.io/Automated-Invigilator-Allotment-System/",
    text:"Desktop app that assigns exam invigilators automatically from imported CSV data."}
 ];
+// BADGES: name, issuer and verification link
+const badges = [
+  {name:"AI Fluency: Framework and Foundations", by:"Claude Academy", url:"https://academy.claude.com/verify/b09de15272430c07980ba59d8d2d51b9"},
+  {name:"AI Foundations", by:"OpenAI Academy", url:"https://oaiacademy.credential.net/c0493824-f339-4b3b-8337-720f59bc67fd"},
+  {name:"Microsoft Learn achievement", by:"Microsoft", url:"https://learn.microsoft.com/en-us/users/apoorvghanekar-5000/achievements/kcm835vb"}
+];
 // CERTIFICATES
 //   Paste only the Drive file ID into id:""
 //   Link:  https://drive.google.com/file/d/ABC123/view   ->   id:"ABC123"
-//   Set sharing to "Anyone with the link". Empty id shows "Link not added".
+//   Set sharing to "Anyone with the link". Empty id hides the View button.
 const certs = [
   {name:"Gemini for Google Workspace", by:"Certificate of completion", date:"30 October 2025", id:"1RMcX7zzf0CedU-u3nXboU7cmPndFYPxM"},
   {name:"Cyber Job Simulation", by:"Deloitte, via Forage", date:"31 March 2026", id:"1pWMJRbbkQV94y0wYC0-C04bI8xMYhk-2"},
-  {name:"AI Fluency: Framework and Foundations", by:"Claude Academy", date:"", id:""},
-  {name:"Data Visualisation Job Simulation", by:"Tata", date:"", id:""},
+  {name:"AI Fluency: Framework and Foundations", by:"Claude Academy", date:"28 December 2026", id:"1di9iBfLWLW7vQAw63xoem8O2fkcZFEcD"},
+  {name:"Data Visualisation Job Simulation", by:"Tata, via Forage", date:"26 March 2026", id:"1hS2amY7jpcVo4h6NZ5_-GXu_nyNdx8zr"},
   {name:"AI Foundations", by:"", date:"", id:""},
   {name:"Edge Computing", by:"NPTEL online certification", date:"", id:""},
   {name:"Introduction to Prompt Engineering with GitHub Copilot", by:"Microsoft and GitHub", date:"31 October 2025", id:"1QtlAUUWMiaMpXUXgr_VMMZijlGZYCi7I"}
@@ -189,7 +199,11 @@ $("plist").innerHTML = projects.map(p => `<article class="project">
 $("clist").innerHTML = certs.map((c, i) => `<article class="cert">
   <div class="thumb">${pic(c.id && `https://drive.google.com/thumbnail?id=${c.id}&sz=w800`, c.name, "Certificate")}</div>
   <h3>${c.name}</h3><span class="small">${[c.by, c.date].filter(Boolean).join("<br>")}</span>
-  <button class="btn" onclick="show(${i})" ${c.id ? "" : "disabled"}>${c.id ? "View certificate" : "Link not added"}</button></article>`).join("");
+  ${c.id ? `<button class="btn" onclick="show(${i})">View certificate</button>` : ""}</article>`).join("");
+
+$("blist").innerHTML = badges.map(b => `<article class="cert">
+  <h3>${b.name}</h3><span class="small">${b.by}</span>
+  <a class="btn" href="${b.url}" target="_blank">Verify badge</a></article>`).join("");
 
 // Opens a certificate in the popup
 function show(i) {
